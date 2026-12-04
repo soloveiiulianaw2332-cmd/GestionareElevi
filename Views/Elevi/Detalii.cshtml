@@ -1,0 +1,25 @@
+@model GestionareElevi.Models.Elev
+
+@{
+    ViewData["Title"] = "Detalii elev";
+}
+
+<h1 class="text-primary">Detalii elev</h1>
+
+<div class="card shadow p-4">
+    <h3>@Model.Nume @Model.Prenume</h3>
+    <hr />
+
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Nume:</strong> @Model.Nume</p>
+    <p><strong>Prenume:</strong> @Model.Prenume</p>
+    <p><strong>Grupa:</strong> @Model.Grupa</p>
+</div>
+
+<br />
+
+<a asp-controller="Elevi"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Înapoi la lista elevilor
+</a>
