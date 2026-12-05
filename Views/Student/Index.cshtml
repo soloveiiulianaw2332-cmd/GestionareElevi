@@ -1,0 +1,44 @@
+@model List<GestionareElevi.Models.Student>
+
+@{
+    ViewData["Title"] = "Lista studentilor";
+}
+
+<h1 class="text-primary">Lista studenților</h1>
+
+<p>Gestionarea studenților din instituția de învățământ</p>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nume</th>
+            <th>Prenume</th>
+            <th>Vârsta</th>
+            <th>Email</th>
+            <th>Grupa</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td>@student.Nume</td>
+                <td>@student.Prenume</td>
+                <td>@student.Varsta</td>
+                <td>@student.Email</td>
+                <td>@student.Grupa</td>
+                <td>
+                    <a class="btn btn-primary"
+                       asp-controller="Student"
+                       asp-action="Details"
+                       asp-route-id="@student.Id">
+                        Detalii
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
